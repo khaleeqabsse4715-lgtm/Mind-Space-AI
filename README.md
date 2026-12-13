@@ -37,7 +37,7 @@ GoEmotions (Google Research, Reddit comments). Single-label examples only, group
 | Logistic Regression (selected on validation) | 0.694 | 0.639 |
 | Decision Tree | 0.611 | 0.483 |
 
-Prediction time: about 1.1 ms per prediction (Colab). Time in the deployed app: TODO.
+Prediction time: about 1.1 ms per prediction (Colab).
 Full details, error analysis and limitations are in the final report (`reports/`).
 
 ## Model summary
