@@ -4,7 +4,7 @@ CS-451 Artificial Intelligence, IIUI | Track B (Product)
 
 **Team:** Khaleeqa Kamran (team lead, 4715-FOC/BSSE/F23) and Hania Jadoon (4602-FOC/BSSE/F23)
 
-**Live demo:** TODO paste your Streamlit URL
+**Live demo:** (https://mind-space-ai-5bvshejde2g7urdekpqqwz.streamlit.app/)
 
 ## Problem and user
 IIUI undergraduates often feel stressed during exam periods but find it hard to name their mood
