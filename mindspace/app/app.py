@@ -1,11 +1,14 @@
 import time, joblib, streamlit as st
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent
 
 st.set_page_config(page_title="Mind Space", page_icon="🧠")
 
 
 @st.cache_resource
 def load():
-    return joblib.load("models/mood_model.joblib"), joblib.load("models/themes.joblib")
+       return joblib.load(BASE / "models" / "mood_model.joblib"), joblib.load(BASE / "models" / "themes.joblib")
 
 
 model, th = load()
