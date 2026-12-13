@@ -220,7 +220,4 @@ with tab_about:
              "Short or sarcastic sentences are often misclassified, and the crisis check looks for fixed phrases only.")
     st.write("**Privacy:** your text is used only to make the prediction during this session and is not stored.")
     st.caption("CS-451 Artificial Intelligence, IIUI. Team: Khaleeqa Kamran and Hania Jadoon.")
-    st.write("**Limits:** trained on Reddit text, so it may not match how every student writes; short or sarcastic "
-             "sentences are often misclassified; the crisis check looks for fixed phrases only.")
-    st.write("**Privacy:** your text is used only to make the prediction in this session and is not stored.")
-    st.caption("CS-451 Artificial Intelligence, IIUI. Team: Khaleeqa Kamran and Hania Jadoon.")
+  
