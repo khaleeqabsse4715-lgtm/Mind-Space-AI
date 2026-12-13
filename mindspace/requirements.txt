@@ -1,7 +1,5 @@
+streamlit
+scikit-learn
 numpy
 pandas
-scikit-learn
-matplotlib
-streamlit
 joblib
-datasets
