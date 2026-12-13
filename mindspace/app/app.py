@@ -71,56 +71,32 @@ RESOURCES = {
 
 STYLE = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap');
-
 .stApp {background: #EEF2F1;}
 .block-container {max-width: 720px; padding-top: 2rem; padding-bottom: 4rem;}
-html, body, .stApp, .stApp p, .stApp li, .stApp label, .stApp span, .stApp div[data-testid="stMarkdownContainer"] {
-    font-family: 'Figtree', 'Segoe UI', sans-serif; color: #1E2A32;
-}
-.stApp h1, .stApp h2, .stApp h3 {
-    font-family: 'Bricolage Grotesque', 'Segoe UI', sans-serif; color: #1E2A32; letter-spacing: -0.01em;
-}
+.stApp p, .stApp li, .stApp label {color: #1E2A32;}
+.stApp h2, .stApp h3 {color: #1E2A32;}
+div[data-testid="stCaptionContainer"] {color: #5B6B70;}
 
-.ms-logo {font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 2.6rem;
-          line-height: 1.05; color: #0F5C5C; margin: 0;}
-.ms-tag {margin: 0.35rem 0 0.9rem 0; font-size: 1.05rem; color: #44565C !important;}
+.ms-logo {font-weight: 800; font-size: 2.6rem; line-height: 1.05; color: #0F5C5C; margin: 0;}
+.stApp p.ms-tag {margin: 0.35rem 0 0.9rem 0; font-size: 1.05rem; color: #44565C;}
 .ms-tide {display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 1.1rem;}
-.ms-tide span {flex: 1;}
-
+.ms-tide span {flex: 1; display: block;}
 .ms-notice {border-left: 4px solid #E8C98F; background: #FBFCFB; padding: 0.7rem 1rem;
             border-radius: 0 8px 8px 0; font-size: 0.92rem; margin-bottom: 1rem; color: #44565C;}
 
 .ms-result {background: #FBFCFB; border: 1px solid #D5DEDC; border-left: 8px solid #8A9A9B;
-            border-radius: 6px 14px 14px 6px; padding: 1.1rem 1.3rem; margin: 0.8rem 0 0.4rem 0;}
-.ms-result-name {font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 2.2rem;
-                 line-height: 1.1; margin: 0; color: #1E2A32;}
-.ms-result-sub {margin: 0.2rem 0 0.7rem 0; color: #44565C !important;}
+            border-radius: 6px 14px 14px 6px; padding: 1.1rem 1.3rem; margin: 0.8rem 0 0.8rem 0;}
+.stApp p.ms-result-name {font-weight: 800; font-size: 2.1rem; line-height: 1.1; margin: 0; color: #1E2A32;}
+.stApp p.ms-result-sub {margin: 0.2rem 0 0.7rem 0; color: #44565C;}
 .ms-bar {height: 8px; background: #E3EAE8; border-radius: 4px; overflow: hidden;}
 .ms-bar div {height: 100%; border-radius: 4px;}
 
 .ms-row {display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.7rem 0.2rem;
-         border-bottom: 1px solid #D5DEDC; font-size: 1.02rem;}
-.ms-dot {flex: 0 0 12px; height: 12px; margin-top: 0.4rem; border-radius: 50%;}
+         border-bottom: 1px solid #D5DEDC; color: #1E2A32;}
+.ms-dot {flex: 0 0 12px; width: 12px; height: 12px; margin-top: 0.4rem; border-radius: 50%; display: block;}
 
-.ms-quote {font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.9rem; line-height: 1.25;
-           color: #0F5C5C; padding: 1rem 0 1rem 1.1rem; border-left: 4px solid #0F5C5C; margin: 0.6rem 0 1rem 0;}
-
-button[data-baseweb="tab"] {font-family: 'Figtree', sans-serif; font-size: 1rem; color: #5B6B70;}
-button[data-baseweb="tab"][aria-selected="true"] {color: #0F5C5C; font-weight: 600;}
-div[data-baseweb="tab-highlight"] {background-color: #0F5C5C;}
-div[data-baseweb="tab-border"] {background-color: #D5DEDC;}
-
-div.stButton > button {border-radius: 8px; border: 1px solid #0F5C5C; color: #0F5C5C; background: #FBFCFB;
-                       font-weight: 600; padding: 0.55rem 1rem;}
-div.stButton > button:hover {border-color: #0A4242; color: #0A4242; background: #F1F6F5;}
-div.stButton > button[kind="primary"] {background: #0F5C5C; color: #FFFFFF; border: 1px solid #0F5C5C;}
-div.stButton > button[kind="primary"]:hover {background: #0A4242; color: #FFFFFF;}
-div.stButton > button:focus-visible {outline: 3px solid #E8C98F; outline-offset: 2px;}
-
-.stTextArea textarea {background: #FBFCFB; color: #1E2A32; border: 1px solid #C4D0CE; border-radius: 10px; font-size: 1.02rem;}
-div[data-baseweb="select"] > div {background: #FBFCFB; border-color: #C4D0CE; border-radius: 8px;}
-details {background: #FBFCFB; border: 1px solid #D5DEDC !important; border-radius: 10px;}
+.ms-quote {font-size: 1.8rem; line-height: 1.3; font-weight: 700; color: #0F5C5C;
+           padding: 1rem 0 1rem 1.1rem; border-left: 4px solid #0F5C5C; margin: 0.6rem 0 1rem 0;}
 </style>
 """
 
@@ -187,20 +163,19 @@ with tab_mood:
                 unsafe_allow_html=True)
             mood = st.selectbox("This is how I actually feel", moods, index=moods.index(mood))
 
-        with st.expander("See the model’s confidence for every mood"):
-            chart = pd.DataFrame({"Mood": classes, "Probability": proba}).set_index("Mood")
-            st.bar_chart(chart, color="#0F5C5C")
-            st.caption(f"Experimental text-cluster keywords: {th['themes'][cluster]}")
-
         st.subheader("Try one of these")
         rows = "".join(
             f'<div class="ms-row"><span class="ms-dot" style="background:{MOOD_COLOR[mood]}"></span>'
             f'<span>{r}</span></div>' for r in RECS[mood])
         st.markdown(rows, unsafe_allow_html=True)
 
-        c1, c2 = st.columns([1, 1])
-        c1.caption(f"Response time: {ms:.0f} ms")
-        if c2.button("Save to this session", use_container_width=True):
+        st.caption(f"Response time: {ms:.0f} ms. Experimental text-cluster keywords: {th['themes'][cluster]}")
+
+        with st.expander("See the model’s confidence for every mood"):
+            chart = pd.DataFrame({"Mood": classes, "Probability": proba}).set_index("Mood")
+            st.bar_chart(chart, color="#0F5C5C")
+
+        if st.button("Save to this session", use_container_width=True):
             st.session_state.history.append(
                 {"Time": datetime.now().strftime("%H:%M"), "Mood": mood, "Entry": clean})
             st.success("Saved for this session only.")
