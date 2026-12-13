@@ -12,6 +12,11 @@ BASE = Path(__file__).resolve().parent.parent
 st.set_page_config(page_title="Mind Space", page_icon="🌊", layout="centered")
 
 
+def html(s: str) -> str:
+    """Strip leading spaces so Markdown never treats HTML as a code block."""
+    return "\n".join(line.strip() for line in s.strip().splitlines())
+
+
 @st.cache_resource
 def load():
     return (joblib.load(BASE / "models" / "mood_model.joblib"),
@@ -97,6 +102,21 @@ div[data-testid="stCaptionContainer"] {color: #5B6B70;}
 
 .ms-quote {font-size: 1.8rem; line-height: 1.3; font-weight: 700; color: #0F5C5C;
            padding: 1rem 0 1rem 1.1rem; border-left: 4px solid #0F5C5C; margin: 0.6rem 0 1rem 0;}
+
+/* Tabs: scroll sideways instead of overflowing on small screens */
+div[data-baseweb="tab-list"] {overflow-x: auto; gap: 0.25rem;}
+button[data-baseweb="tab"] p {color: #1E2A32;}
+
+/* Phones */
+@media (max-width: 600px) {
+  .block-container {padding-left: 1rem; padding-right: 1rem; padding-top: 1rem;}
+  .ms-logo {font-size: 2rem;}
+  .stApp p.ms-tag {font-size: 0.95rem;}
+  .ms-notice {font-size: 0.85rem;}
+  .ms-result {padding: 0.9rem 1rem;}
+  .stApp p.ms-result-name {font-size: 1.6rem;}
+  .ms-quote {font-size: 1.3rem; padding-left: 0.8rem;}
+}
 </style>
 """
 
@@ -104,13 +124,13 @@ st.markdown(STYLE, unsafe_allow_html=True)
 
 tide = "".join(f'<span style="background:{c}"></span>' for c in MOOD_COLOR.values())
 st.markdown(
-    f"""
+    html(f"""
     <p class="ms-logo">Mind Space</p>
     <p class="ms-tag">Check in with how you feel and get one small thing to try next.</p>
     <div class="ms-tide">{tide}</div>
     <div class="ms-notice">Mind Space is not therapy or diagnosis. Its predictions can be wrong, and it must
     not be used for medical, legal or financial decisions.</div>
-    """,
+    """),
     unsafe_allow_html=True,
 )
 
@@ -153,13 +173,13 @@ with tab_mood:
         else:
             color = MOOD_COLOR[mood]
             st.markdown(
-                f"""
+                html(f"""
                 <div class="ms-result" style="border-left-color:{color}">
                   <p class="ms-result-name">{mood}</p>
                   <p class="ms-result-sub">The model is {conf:.0%} sure. You know best, so correct it if needed.</p>
                   <div class="ms-bar"><div style="width:{conf*100:.0f}%; background:{color}"></div></div>
                 </div>
-                """,
+                """),
                 unsafe_allow_html=True)
             mood = st.selectbox("This is how I actually feel", moods, index=moods.index(mood))
 
